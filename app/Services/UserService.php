@@ -16,7 +16,7 @@ class UserService
     public function attemptLogin($username, $password)
     {
         // Cari user berdasarkan username
-        $user = User::where('user', $username)->first();
+        $user = User::where('email', $username)->first();
         
         // Jika user tidak ditemukan, return null
         if (!$user) {

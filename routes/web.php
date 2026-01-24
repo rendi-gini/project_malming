@@ -1,36 +1,27 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Login;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use App\Http\Controllers\TodoController;
 
 
+// Redirect root ke halaman Todo
+Route::get('/', function () {
+return redirect()->route('todos.index');
+});
 
-// Route untuk login
-Route::get('', [Login::class, 'showLoginForm'])->name('login');
-Route::post('', [Login::class, 'login'])->name('login.process');
 
-// Route untuk logout
-Route::get('/logout', [Login::class, 'logout'])->name('logout');
+// Menampilkan semua Todo
+Route::get('/todos', [TodoController::class, 'index'])->name('todos.index');
 
-// Route untuk dashboard (setelah login)
-Route::get('/dashboard', function () {
-    // Cek apakah user sudah login
-    if (!session()->has('user_id')) {
-        return redirect('/login')->with('error', 'Silakan login terlebih dahulu!');
-    }
-    
-    return view('dashboard', [
-        'username' => session('username')
-    ]);
-})->name('dashboard');
+
+// Menyimpan Todo baru
+Route::post('/todos', [TodoController::class, 'store'])->name('todos.store');
+
+
+// Menghapus Todo
+Route::delete('/todos/{id}', [TodoController::class, 'destroy'])->name('todos.destroy');
+
+
+// Toggle status selesai/belum
+Route::patch('/todos/{id}/toggle', [TodoController::class, 'toggle'])->name('todos.toggle');
